@@ -182,3 +182,61 @@
 @media (max-width: 560px) { .j-t-full { flex-direction: column; } }
 .tv-ep h3 { color: var(--j-cream); }
 .cd-board h2, .j-tile.is-wine .j-kind { color: #F3C9CD; }
+
+/* ---------- 7. Bon de garantie prolongée ---------- */
+.wty-wrap { background: var(--j-soft); border-radius: 28px; padding: clamp(22px, 5vw, 48px) clamp(14px, 4vw, 40px); }
+.wty { position: relative; max-width: 720px; margin: 0 auto; background: var(--j-cream); color: var(--j-ink); border-radius: 6px; padding: 10px; box-shadow: 0 18px 40px rgba(143,44,56,.14); }
+.wty-in { border: 2px solid var(--j-wine); outline: 1px solid var(--j-wine); outline-offset: -8px; border-radius: 3px; padding: clamp(22px, 4vw, 38px); background:
+  repeating-radial-gradient(circle at 0 0, transparent 0 14px, rgba(169,55,68,.05) 14px 15px),
+  repeating-radial-gradient(circle at 100% 100%, transparent 0 14px, rgba(169,55,68,.05) 14px 15px); }
+.wty h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 300; letter-spacing: -0.01em; color: var(--j-wine-deep); margin-bottom: 4px; }
+.wty .wty-sub { font-size: .92rem; color: var(--j-muted); margin-bottom: 22px; }
+.wty dl { display: grid; grid-template-columns: minmax(150px, 34%) 1fr; border-top: 1px solid rgba(169,55,68,.35); }
+.wty dt, .wty dd { padding: 11px 0; border-bottom: 1px solid rgba(169,55,68,.35); }
+.wty dt { font-size: .88rem; color: var(--j-muted); padding-right: 14px; }
+.wty dd { font-weight: 500; }
+.wty dd s { color: var(--j-muted); font-weight: 400; text-decoration-color: var(--j-red); text-decoration-thickness: 2px; margin-right: 10px; }
+.wty dd .new { color: var(--j-red); font-size: 1.25rem; }
+.wty .wty-fine { margin-top: 20px; font-size: .8rem; line-height: 1.55; color: var(--j-muted); }
+.wty-stamp { position: absolute; top: 22px; right: 22px; width: 132px; height: 132px; border: 3px solid var(--j-red); border-radius: 50%; display: grid; place-items: center; text-align: center; color: var(--j-red); transform: rotate(-14deg); font-weight: 600; font-size: .95rem; line-height: 1.15; opacity: .88; box-shadow: inset 0 0 0 4px var(--j-cream), inset 0 0 0 5px var(--j-red); }
+.wty-stamp b { display: block; font-size: 1.6rem; font-weight: 600; }
+@media (max-width: 640px) { .wty-stamp { position: static; margin: 0 0 16px auto; width: 104px; height: 104px; font-size: .8rem; } .wty-stamp b { font-size: 1.25rem; } .wty dl { grid-template-columns: 1fr; } .wty dt { border-bottom: 0; padding-bottom: 0; } }
+.mini-wty { width: 168px; background: var(--j-cream); color: var(--j-wine-deep); border: 2px solid var(--j-cream); outline: 1px solid var(--j-wine); outline-offset: -6px; border-radius: 4px; padding: 16px 14px; text-align: center; transform: rotate(-3deg); }
+.mini-wty small { display: block; font-size: .72rem; color: var(--j-muted); }
+.mini-wty b { display: block; font-size: 1.7rem; font-weight: 500; color: var(--j-red); line-height: 1.1; margin: 4px 0; }
+
+/* ---------- 8. Suivi de colis ---------- */
+.trk { background: #fff; border: 1px solid var(--j-line); border-radius: 24px; overflow: hidden; }
+.trk-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 24px clamp(18px, 4vw, 34px); border-bottom: 1px solid var(--j-line); }
+.trk-head h2 { font-size: 1.15rem; font-weight: 500; }
+.trk-head p { color: var(--j-muted); font-size: .9rem; margin-top: 2px; }
+.trk-code { align-self: center; text-align: center; font-size: .78rem; color: var(--j-muted); }
+.trk-code i { display: block; width: 170px; height: 38px; margin-bottom: 4px; background: repeating-linear-gradient(90deg, var(--j-ink) 0 2px, transparent 2px 4px, var(--j-ink) 4px 5px, transparent 5px 8px, var(--j-ink) 8px 11px, transparent 11px 12px); }
+.trk-status { display: flex; gap: 14px; align-items: center; padding: 18px clamp(18px, 4vw, 34px); background: #FBEFEF; color: var(--j-wine-deep); font-weight: 500; }
+.trk-status span { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; background: var(--j-red); box-shadow: 0 0 0 5px rgba(190,58,72,.18); }
+.trk-steps { list-style: none; padding: 10px clamp(18px, 4vw, 34px) 26px; }
+.trk-steps li { position: relative; display: grid; grid-template-columns: 112px 1fr; gap: 6px 22px; padding: 16px 0 16px 34px; }
+.trk-steps li::before { content: ""; position: absolute; left: 5px; top: 22px; width: 14px; height: 14px; border-radius: 50%; background: var(--j-ink); }
+.trk-steps li::after { content: ""; position: absolute; left: 11px; top: 38px; bottom: -22px; width: 2px; background: var(--j-ink); }
+.trk-steps li:last-child::after { display: none; }
+.trk-steps li.is-now::before { background: var(--j-red); box-shadow: 0 0 0 5px rgba(190,58,72,.18); }
+.trk-steps li.is-now::after, .trk-steps li.is-todo::after { background: repeating-linear-gradient(180deg, #C9C3C0 0 5px, transparent 5px 10px); }
+.trk-steps li.is-todo::before { background: #fff; border: 2px solid #C9C3C0; }
+.trk-steps li.is-todo { color: var(--j-muted); }
+.trk-steps time { font-weight: 500; font-variant-numeric: tabular-nums; }
+.trk-steps h3 { font-size: 1rem; font-weight: 500; }
+.trk-steps p { font-size: .94rem; color: var(--j-muted); grid-column: 2; }
+.trk-steps li.is-incident h3 { color: var(--j-red); }
+@media (max-width: 560px) { .trk-steps li { grid-template-columns: 1fr; } .trk-steps p { grid-column: 1; } }
+.mini-trk { width: 200px; background: #fff; color: var(--j-ink); border-radius: 16px; padding: 14px 16px; font-size: .8rem; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+.mini-trk .bar { display: flex; align-items: center; margin: 10px 0 8px; }
+.mini-trk .bar i { width: 12px; height: 12px; border-radius: 50%; background: var(--j-ink); flex: 0 0 auto; }
+.mini-trk .bar i.now { background: var(--j-red); box-shadow: 0 0 0 4px rgba(190,58,72,.2); }
+.mini-trk .bar i.todo { background: #fff; border: 2px solid #C9C3C0; }
+.mini-trk .bar u { flex: 1; height: 2px; background: var(--j-ink); }
+.mini-trk .bar u.dash { background: repeating-linear-gradient(90deg, #C9C3C0 0 4px, transparent 4px 8px); }
+.mini-trk b { color: var(--j-red); font-weight: 500; }
+.wty h2, .wty .wty-sub { padding-right: 150px; }
+.trk-steps time { grid-row: span 2; }
+@media (max-width: 640px) { .wty h2, .wty .wty-sub { padding-right: 0; } }
+@media (max-width: 560px) { .trk-steps time { grid-row: auto; } }
