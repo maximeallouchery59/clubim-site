@@ -226,7 +226,7 @@ const LISTINGS = [
     mentions: [
       "Loyer : 9 833 € HT par mois + 390 € de provision sur charges (régularisation annuelle), TVA non applicable",
       "Dépôt de garantie : 29 500 €",
-      "Honoraires à la charge du preneur : 17 700 € TTC",
+      "Honoraires à la charge du preneur : 14 750 € TTC",
       "Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : georisques.gouv.fr"
     ]
   },
