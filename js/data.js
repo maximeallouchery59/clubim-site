@@ -69,6 +69,32 @@ const LISTINGS = [
     ]
   },
   {
+    id: "t2-34-lille-valenciennes",
+    titre: "T2 meublé de 34 m² près du métro Porte de Valenciennes",
+    type: "Appartement",
+    transaction: "location",
+    ville: "Lille, Porte de Valenciennes",
+    prix: 520,
+    surface: 33.84,
+    pieces: 2,
+    chambres: 1,
+    dpe: "E",
+    ges: "B",
+    photos: ["1","2","3","4"].map((n) => `assets/photos/t2-34-lille-valenciennes/${n}.jpg`),
+    art: { style: "bourgeoise", palette: "cream" },
+    description:
+      "Rue de Valenciennes à Lille, un T2 meublé de 33,84 m² au rez-de-chaussée, à côté du métro Porte de Valenciennes et de la faculté de droit. Disponible le 7 janvier 2027.\n\nLe logement comprend une pièce de vie de 22,29 m² avec coin cuisine équipé (évier, hotte, four, réfrigérateur, micro-ondes, rangements), une chambre séparée avec lit double et bureau, et une salle d'eau avec douche, lavabo sur meuble et WC.\n\nChauffage électrique individuel (convecteurs programmables), eau chaude électrique individuelle, double vitrage, logement traversant. Les visites se font sur rendez-vous.",
+    atouts: ["T2 meublé, chambre séparée", "Métro Porte de Valenciennes à proximité", "Faculté de droit à deux pas", "Double vitrage, logement traversant", "Disponible le 7 janvier 2027"],
+    mentions: [
+      "Location meublée. Loyer : 520 € par mois charges comprises, soit 490 € de loyer + 30 € de provision sur charges (eau et taxe d'enlèvement des ordures ménagères), régularisation annuelle",
+      "Dépôt de garantie : 490 €",
+      "Honoraires à la charge du locataire : 443,99 € TTC, dont 102,54 € pour l'état des lieux",
+      "Logement situé en zone soumise à l'encadrement des loyers. Loyer de référence : 15,70 €/m², soit 531,29 €. Loyer de référence majoré : 18,80 €/m², soit 636,19 €. Loyer de base : 490 € (14,48 €/m²). Pas de complément de loyer",
+      "Diagnostic de performance énergétique : classe E (271 kWh/m²/an). Émissions de gaz à effet de serre : classe B (8 kg CO2/m²/an). Dépenses annuelles d'énergie estimées entre 620 € et 880 € par an (prix moyens des énergies indexés au 1er janvier 2021, abonnements compris)",
+      "Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : georisques.gouv.fr"
+    ]
+  },
+  {
     id: "studio-41-mons-en-baroeul",
     titre: "Studio de 41 m²",
     type: "Appartement",
@@ -219,7 +245,7 @@ const LISTINGS = [
     atouts: ["Grande vitrine sur rue", "Rénové en 2022", "Tramway et centre hospitalier à proximité", "Disponible tout de suite"],
     mentions: [
       "Loyer : 795 € par mois charges comprises, soit 730 € de loyer + 65 € de provision sur charges (eau, taxe foncière), régularisation annuelle",
-      "Dépôt de garantie : 1 090 €",
+      "Dépôt de garantie : 2 190 €, soit 3 mois de loyer hors charges",
       "Honoraires à la charge du preneur, état des lieux compris : 1 095 € TTC",
       "Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : georisques.gouv.fr"
     ]
