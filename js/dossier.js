@@ -17,7 +17,9 @@
 
   const params = new URLSearchParams(window.location.search);
   const bien = typeof LISTINGS !== "undefined" ? LISTINGS.find((l) => l.id === params.get("id")) : null;
-  const refBien = bien ? "CLB-" + bien.id.slice(0, 6).toUpperCase() : null;
+  // référence unique par bien (l'ancienne, tronquée à 6 lettres, était identique
+  // pour deux T2 ou deux studios)
+  const refBien = bien ? "CLB-" + bien.id.toUpperCase() : null;
 
   const banner = document.getElementById("dossier-bien");
   if (banner) {
@@ -41,6 +43,7 @@
   ];
   const DOCS_GARANT = [
     { id: "g-identite", label: "Pièce d'identité du garant", aide: "Carte d'identité recto-verso, passeport ou titre de séjour", required: false, garant: true },
+    { id: "g-domicile", label: "Justificatif de domicile du garant", aide: "Dernière quittance de loyer, attestation d'hébergement ou taxe foncière", required: false, garant: true },
     { id: "g-revenus", label: "Justificatifs de revenus du garant", aide: "Bulletins de salaire, bilans, pensions… autant de pièces que nécessaire", required: false, garant: true },
     { id: "g-contrat", label: "Contrat de travail ou attestation employeur du garant", aide: "Ou justificatif de pension pour un garant retraité", required: false, garant: true },
     { id: "g-imposition", label: "Dernier avis d'imposition du garant", aide: "Toutes les pages", required: false, garant: true },
@@ -109,7 +112,7 @@
 
   /* Section garant : masquée sans garant ; réduite à la seule attestation si Visale */
   const garantSel = document.getElementById("d-garant");
-  const ROWS_GARANT_CLASSIQUE = ["g-identite", "g-revenus", "g-contrat", "g-imposition"];
+  const ROWS_GARANT_CLASSIQUE = ["g-identite", "g-domicile", "g-revenus", "g-contrat", "g-imposition"];
   function modeVisale() { return garantSel.value === "Garantie Visale"; }
   function syncGarant() {
     const bloc = document.getElementById("garant-docs");
@@ -133,6 +136,45 @@
   const NAVY = PDFLib.rgb(13 / 255, 21 / 255, 46 / 255);
   const GOLD = PDFLib.rgb(185 / 255, 151 / 255, 78 / 255);
   const MUTED = PDFLib.rgb(0.42, 0.45, 0.52);
+
+  /* Photos et captures réduites avant intégration : 1 700 px au plus sur le
+     grand côté, JPEG qualité 0,75, orientation du téléphone respectée.
+     Une photo de téléphone (3 à 5 Mo) tombe à 200-400 Ko, ce qui garde le
+     dossier sous la limite de 25 Mo des pièces jointes Gmail. */
+  const IMG_MAX = 1700;
+  const IMG_QUALITE = 0.75;
+
+  async function chargerImage(file) {
+    if (window.createImageBitmap) {
+      try { return await createImageBitmap(file, { imageOrientation: "from-image" }); } catch (e) { /* repli ci-dessous */ }
+    }
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      return img;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  async function compresserImage(file) {
+    const src = await chargerImage(file);
+    const w0 = src.width, h0 = src.height;
+    const k = Math.min(1, IMG_MAX / Math.max(w0, h0));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(w0 * k);
+    canvas.height = Math.round(h0 * k);
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff"; // fond blanc pour les PNG transparents
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(src, 0, 0, canvas.width, canvas.height);
+    if (src.close) src.close();
+    const blob = await new Promise((ok) => canvas.toBlob(ok, "image/jpeg", IMG_QUALITE));
+    if (!blob) throw new Error("compression impossible");
+    return blob.arrayBuffer();
+  }
 
   async function buildPdf(infos, piecesParDoc) {
     const pdf = await PDFLib.PDFDocument.create();
@@ -196,7 +238,9 @@
       const sep = pdf.addPage(A4);
       sep.drawRectangle({ x: 0, y: 0, width: W, height: A4[1], color: NAVY });
       const titre = p.label.toUpperCase();
-      sep.drawText(titre.length > 40 ? titre.slice(0, 40) : titre, { x: 50, y: 430, size: 16, font: sansB, color: PDFLib.rgb(0.99, 0.99, 0.97) });
+      // titre en entier : la taille diminue s'il est long (au lieu d'être coupé)
+      const tailleTitre = Math.max(10, Math.min(16, 16 * (W - 100) / sansB.widthOfTextAtSize(titre, 16)));
+      sep.drawText(titre, { x: 50, y: 430, size: tailleTitre, font: sansB, color: PDFLib.rgb(0.99, 0.99, 0.97) });
       sep.drawLine({ start: { x: 50, y: 413 }, end: { x: 300, y: 413 }, thickness: 1, color: GOLD });
       sep.drawText(`${p.files.length} fichier${p.files.length > 1 ? "s" : ""}`, { x: 50, y: 392, size: 10, font: sans, color: GOLD });
 
@@ -208,9 +252,15 @@
             const pages = await pdf.copyPages(src, src.getPageIndices());
             pages.forEach((pg) => pdf.addPage(pg));
           } else {
-            const img = /\.png$/i.test(f.name) || f.type === "image/png"
-              ? await pdf.embedPng(bytes)
-              : await pdf.embedJpg(bytes);
+            let img;
+            try {
+              img = await pdf.embedJpg(await compresserImage(f));
+            } catch (e) {
+              // navigateur ou format récalcitrant : on garde le fichier d'origine
+              img = /\.png$/i.test(f.name) || f.type === "image/png"
+                ? await pdf.embedPng(bytes)
+                : await pdf.embedJpg(bytes);
+            }
             const page = pdf.addPage(A4);
             const maxW = W - 80;
             const maxH = A4[1] - 80;
@@ -286,7 +336,13 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 
       /* Notification à l'agence (coordonnées seulement, jamais les pièces) */
-      if (typeof WEB3FORMS_KEY !== "undefined" && WEB3FORMS_KEY) {
+      /* Une seule notification par candidat et par bien : si le candidat
+         régénère son PDF (pièce oubliée, garant modifié), l'agence n'est pas
+         prévenue plusieurs fois. */
+      const cleNotif = "clubim-dossier-notifie:" + (refBien || "spontane") + ":" + infos.email.toLowerCase();
+      let dejaNotifie = false;
+      try { dejaNotifie = sessionStorage.getItem(cleNotif) === "1"; sessionStorage.setItem(cleNotif, "1"); } catch (e) { /* stockage indisponible */ }
+      if (!dejaNotifie && typeof WEB3FORMS_KEY !== "undefined" && WEB3FORMS_KEY) {
         fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -309,6 +365,13 @@
 
       /* Écran de fin + mailto pré-rempli */
       document.getElementById("done-filename").textContent = nomFichier;
+      const mo = bytes.length / 1048576;
+      const noteTaille = document.getElementById("done-taille");
+      if (noteTaille) {
+        noteTaille.hidden = mo <= 20;
+        noteTaille.textContent = "Votre dossier pèse " + mo.toFixed(0).replace(".", ",") +
+          " Mo. Au-delà de 25 Mo, votre messagerie le remplacera par un lien de partage (Google Drive, OneDrive…) : c'est normal, envoyez le message tel quel, nous recevrons bien le dossier.";
+      }
       const sujet = encodeURIComponent("Dossier locataire, " + (refBien || "candidature") + ", " + infos.nom);
       const corps = encodeURIComponent(
         "Bonjour,\n\nVeuillez trouver ci-joint mon dossier de candidature" +
