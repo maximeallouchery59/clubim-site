@@ -95,6 +95,32 @@ const LISTINGS = [
     ]
   },
   {
+    id: "t2-34-lomme-canteleu",
+    titre: "T2 meublé de 34 m² près du métro Canteleu",
+    type: "Appartement",
+    transaction: "location",
+    ville: "Lomme, Canteleu",
+    prix: 520,
+    surface: 34.43,
+    pieces: 2,
+    chambres: 1,
+    dpe: "E",
+    ges: "B",
+    photos: ["1","2","3","4","5"].map((n) => `assets/photos/t2-34-lomme-canteleu/${n}.jpg`),
+    art: { style: "bourgeoise", palette: "cream" },
+    description:
+      "À Lomme, proche d'EuraTechnologies et du métro Canteleu, un T2 meublé de 34,43 m² au 1er étage. Disponible le 11 janvier 2027.\n\nLe logement comprend un couloir d'entrée, un séjour avec cuisine de 15,76 m², une chambre de 9,10 m², une salle d'eau, une buanderie et un dégagement. L'appartement est traversant, avec fenêtres PVC double vitrage.\n\nChauffage électrique individuel par panneaux rayonnants, eau chaude par ballon électrique de 100 L, ventilation mécanique. Les visites se font sur rendez-vous.",
+    atouts: ["T2 meublé, chambre séparée", "Proche d'EuraTechnologies et du métro Canteleu", "Séjour avec cuisine de 15,76 m²", "Buanderie, logement traversant", "Disponible le 11 janvier 2027"],
+    mentions: [
+      "Location meublée. Loyer : 520 € par mois charges comprises, soit 490 € de loyer + 30 € de charges forfaitaires (eau et taxe d'enlèvement des ordures ménagères), sans régularisation",
+      "Dépôt de garantie : 490 €",
+      "Honoraires à la charge du locataire : 451,72 € TTC, dont 104,32 € pour l'état des lieux",
+      "Logement situé en zone soumise à l'encadrement des loyers. Loyer de référence : 14,10 €/m², soit 485,46 €. Loyer de référence majoré : 16,90 €/m², soit 581,87 €. Loyer de base : 490 € (14,23 €/m²). Pas de complément de loyer",
+      "Diagnostic de performance énergétique : classe E (328 kWh/m²/an). Émissions de gaz à effet de serre : classe B (10 kg CO2/m²/an). Dépenses annuelles d'énergie estimées entre 730 € et 1 040 € par an (prix moyens des énergies indexés au 1er janvier 2021, abonnements compris)",
+      "Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : georisques.gouv.fr"
+    ]
+  },
+  {
     id: "studio-41-mons-en-baroeul",
     titre: "Studio de 41 m²",
     type: "Appartement",
