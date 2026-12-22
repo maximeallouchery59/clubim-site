@@ -196,6 +196,32 @@ const LISTINGS = [
     ]
   },
   {
+    id: "t2-30-roubaix-jean-moulin",
+    titre: "T2 de 30 m² rue Jean Moulin",
+    type: "Appartement",
+    transaction: "location",
+    ville: "Roubaix",
+    prix: 565,
+    surface: 29.61,
+    pieces: 2,
+    chambres: 1,
+    dpe: "D",
+    ges: "B",
+    photos: ["1","2","3","4","5","6","7"].map((n) => `assets/photos/t2-30-roubaix-jean-moulin/${n}.jpg`),
+    art: { style: "moderne", palette: "cream" },
+    description:
+      "Appartement T2 de 29,61 m² au 1er étage d'une résidence rénovée, rue Jean Moulin à Roubaix, avec place de parking si besoin. Disponible à partir du 18 janvier 2027.\n\nLe logement comprend une pièce de vie de 15,11 m² avec coin cuisine, une chambre séparée de 9,71 m² et une salle de bain de 4,79 m² avec baignoire, lavabo et WC. Sol effet parquet, grandes fenêtres, radiateurs électriques, VMC.\n\nLe quartier : à proximité du centre hospitalier, du centre-ville, du tramway et du parc Barbieux. Les visites se font sur rendez-vous.",
+    atouts: ["T2 avec chambre séparée", "1er étage d'une résidence rénovée", "Pièce de vie de 15,11 m² avec coin cuisine", "Salle de bain avec baignoire", "Place de parking possible (45 € par mois)", "Disponible le 18 janvier 2027"],
+    mentions: [
+      "Location vide. Loyer : 565 € par mois charges comprises, soit 515 € de loyer + 50 € de provision sur charges, régularisation annuelle",
+      "Dépôt de garantie : 515 €",
+      "Place de parking en option : 45 € par mois en sus du loyer",
+      "Honoraires à la charge du locataire : 388,48 € TTC, dont 89,72 € pour l'état des lieux",
+      "Diagnostic de performance énergétique : classe D (207 kWh/m²/an). Émissions de gaz à effet de serre : classe B (6 kg CO2/m²/an). Dépenses annuelles d'énergie estimées entre 420 € et 620 € par an (prix moyens des énergies indexés au 1er janvier 2021)",
+      "Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : georisques.gouv.fr"
+    ]
+  },
+  {
     id: "local-27-roubaix",
     titre: "Local de 27 m² avec vitrine, rénové",
     type: "Local commercial",
