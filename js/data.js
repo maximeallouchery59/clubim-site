@@ -242,27 +242,6 @@ const LISTINGS = [
     ]
   },
   {
-    id: "local-42-mons-en-baroeul",
-    titre: "Local de 42 m² avec vitrine, de plain-pied",
-    type: "Local commercial",
-    transaction: "location",
-    ville: "Mons-en-Barœul",
-    prix: 795,
-    surface: 42,
-    photos: ["1","2","3","4","5"].map((n) => `assets/photos/local-42-mons-en-baroeul/${n}.jpg`),
-    art: { style: "moderne", palette: "navy" },
-    description:
-      "Rue Laurent Lavoisier à Mons-en-Barœul, un local de 42 m² en rez-de-chaussée, entièrement rénové et disponible tout de suite.\n\nUne grande pièce lumineuse avec vitrine sur rue et un WC avec meuble vasque. Sol stratifié aspect bois, murs blancs, chauffage électrique individuel, double vitrage, VMC, accès de plain-pied.",
-    atouts: ["Disponible immédiatement", "Vitrine sur rue", "Entièrement rénové", "Accès de plain-pied"],
-    mentions: [
-      "Loyer : 795 € par mois charges comprises, soit 700 € de loyer + 95 € de charges (eau, ordures ménagères, quote-part de taxe foncière), provision avec régularisation annuelle",
-      "Dépôt de garantie : 2 100 €",
-      "Honoraires à la charge du preneur : 1 050 € TTC",
-      "Local non soumis au DPE",
-      "Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : georisques.gouv.fr"
-    ]
-  },
-  {
     id: "bureaux-505-lille-centre",
     titre: "Immeuble de bureaux de 505 m², rénové",
     type: "Bureaux",
